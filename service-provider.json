@@ -1,0 +1,146 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://ksmsk.ru/#organization",
+  "name": "ООО «СК Капитал»",
+  "alternateName": [
+    "СК Капитал",
+    "SK Kapital",
+    "SK Capital (ksmsk.ru)"
+  ],
+  "url": "https://ksmsk.ru/",
+  "sameAs": [
+    "https://github.com/ksmsk"
+  ],
+  "taxID": "7724782690",
+  "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "ОГРН",
+    "value": "1117746208656"
+  },
+  "telephone": "+74997071341",
+  "email": "info@ksmsk.ru",
+  "address": {
+    "@type": "PostalAddress",
+    "name": "Офис и мастерская",
+    "streetAddress": "ул. Народного Ополчения, д. 33Б, офис 107",
+    "addressLocality": "Москва",
+    "postalCode": "123154",
+    "addressCountry": "RU"
+  },
+  "areaServed": [
+    "Москва",
+    "Московская область",
+    "Другие регионы России по согласованию"
+  ],
+  "description": "Обслуживание медицинских изделий, ввод в эксплуатацию, диагностика, ремонт и технические заключения. Условия командировки за пределы Москвы и области согласуются отдельно.",
+  "subjectOf": [
+    {
+      "@type": "WebPage",
+      "name": "Лицензии и авторизации производителей",
+      "url": "https://ksmsk.ru/o-kompanii/svidetelstva"
+    },
+    {
+      "@type": "WebPage",
+      "name": "Реквизиты и контакты",
+      "url": "https://ksmsk.ru/o-kompanii/rekvizit"
+    }
+  ],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Услуги для клиник, больниц и поставщиков",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "url": "https://ksmsk.ru/servis/tekhnicheskoe-obsluzhivanie",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "ТО для больниц и крупных медицинских организаций",
+          "alternateName": "Hospital maintenance",
+          "provider": {
+            "@id": "https://ksmsk.ru/#organization"
+          },
+          "url": "https://ksmsk.ru/servis/tekhnicheskoe-obsluzhivanie"
+        }
+      },
+      {
+        "@type": "Offer",
+        "url": "https://ksmsk.ru/dogovor",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Договор ТО с выездами по заявке",
+          "alternateName": "Annual contract with on-demand visits",
+          "provider": {
+            "@id": "https://ksmsk.ru/#organization"
+          },
+          "url": "https://ksmsk.ru/dogovor"
+        }
+      },
+      {
+        "@type": "Offer",
+        "url": "https://ksmsk.ru/servis/tekhnicheskoe-obsluzhivanie",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Плановое ТО для частных клиник",
+          "alternateName": "Scheduled clinic maintenance",
+          "provider": {
+            "@id": "https://ksmsk.ru/#organization"
+          },
+          "url": "https://ksmsk.ru/servis/tekhnicheskoe-obsluzhivanie"
+        }
+      },
+      {
+        "@type": "Offer",
+        "url": "https://ksmsk.ru/servis/vvod-v-ekspluataciyu",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Ввод медицинских изделий в эксплуатацию",
+          "alternateName": "Medical device commissioning",
+          "provider": {
+            "@id": "https://ksmsk.ru/#organization"
+          },
+          "url": "https://ksmsk.ru/servis/vvod-v-ekspluataciyu"
+        }
+      },
+      {
+        "@type": "Offer",
+        "url": "https://ksmsk.ru/o-kompanii/svidetelstva",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Гарантийный и постгарантийный сервис",
+          "alternateName": "Warranty and post-warranty service",
+          "provider": {
+            "@id": "https://ksmsk.ru/#organization"
+          },
+          "url": "https://ksmsk.ru/o-kompanii/svidetelstva"
+        }
+      },
+      {
+        "@type": "Offer",
+        "url": "https://ksmsk.ru/servis/spisanie-medtehniki",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Оценка состояния и заключение для списания",
+          "alternateName": "Condition assessment for retirement",
+          "provider": {
+            "@id": "https://ksmsk.ru/#organization"
+          },
+          "url": "https://ksmsk.ru/servis/spisanie-medtehniki"
+        }
+      },
+      {
+        "@type": "Offer",
+        "url": "https://ksmsk.ru/servis/remont",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Диагностика и ремонт",
+          "alternateName": "Diagnostics and repair",
+          "provider": {
+            "@id": "https://ksmsk.ru/#organization"
+          },
+          "url": "https://ksmsk.ru/servis/remont"
+        }
+      }
+    ]
+  }
+}

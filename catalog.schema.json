@@ -1,0 +1,736 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Medical Equipment Service Russia | ООО «СК Капитал»",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date"
+    },
+    "language": {
+      "const": "ru"
+    },
+    "translations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "provider": {
+      "const": "service-provider.json"
+    },
+    "source_urls": {
+      "type": "object",
+      "properties": {
+        "home": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "provider": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "contact": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "maintenance": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "agreement": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "tariff": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "commissioning": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "warranty": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "delivery": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "assessment": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "repair": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "permits": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "xray": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "sterilizers": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "medteko": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "kasimov": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "schedule": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "acceptance": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "defects": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "training": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "rz": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "rp": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "device": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "licensing": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "clinic": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "radiation": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "p44": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "a44": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "p223": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "assets": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        }
+      },
+      "required": [
+        "home",
+        "provider",
+        "contact",
+        "maintenance",
+        "agreement",
+        "tariff",
+        "commissioning",
+        "warranty",
+        "delivery",
+        "assessment",
+        "repair",
+        "permits",
+        "xray",
+        "sterilizers",
+        "medteko",
+        "kasimov",
+        "schedule",
+        "acceptance",
+        "defects",
+        "training",
+        "rz",
+        "rp",
+        "device",
+        "licensing",
+        "clinic",
+        "radiation",
+        "p44",
+        "a44",
+        "p223",
+        "assets"
+      ],
+      "additionalProperties": false
+    },
+    "services": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "enum": [
+              "hospital",
+              "base",
+              "visits",
+              "start",
+              "maker",
+              "report",
+              "repair"
+            ]
+          },
+          "title": {
+            "type": "object",
+            "properties": {
+              "ru": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              },
+              "zh-CN": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "ru",
+              "en",
+              "zh-CN"
+            ],
+            "additionalProperties": false
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          },
+          "pricing": {
+            "enum": [
+              "quote",
+              "annual_estimate",
+              "warranty_check",
+              "diagnosis"
+            ]
+          },
+          "price_note_ru": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "url",
+          "pricing",
+          "price_note_ru"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "regions": {
+      "type": "object",
+      "properties": {
+        "primary": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "other": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "primary",
+        "other"
+      ],
+      "additionalProperties": false
+    },
+    "licenses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "issuer": {
+            "type": "string",
+            "minLength": 1
+          },
+          "number": {
+            "type": "string",
+            "minLength": 1
+          },
+          "granted": {
+            "type": "string",
+            "format": "date"
+          },
+          "scope_ru": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          },
+          "registry": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          },
+          "agency_number": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "issuer",
+          "number",
+          "granted",
+          "scope_ru",
+          "source",
+          "registry"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "rates": {
+      "type": "object",
+      "properties": {
+        "currency": {
+          "const": "RUB"
+        },
+        "estimate_only": {
+          "const": true
+        },
+        "annual": {
+          "type": "object",
+          "properties": {
+            "service_id": {
+              "const": "base"
+            },
+            "period": {
+              "const": "year"
+            },
+            "unit": {
+              "const": "one_address"
+            },
+            "min_devices": {
+              "const": 1
+            },
+            "max_devices": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "base_rub": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "included_devices": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "extra_device_rub": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "first_xray_rub": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "extra_xray_rub": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "xray_in_total": {
+              "const": true
+            },
+            "excluded_ru": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "source": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://"
+            }
+          },
+          "required": [
+            "service_id",
+            "period",
+            "unit",
+            "min_devices",
+            "max_devices",
+            "base_rub",
+            "included_devices",
+            "extra_device_rub",
+            "first_xray_rub",
+            "extra_xray_rub",
+            "xray_in_total",
+            "excluded_ru",
+            "source"
+          ],
+          "additionalProperties": false
+        },
+        "scheduled": {
+          "type": "object",
+          "properties": {
+            "service_id": {
+              "const": "visits"
+            },
+            "quote_required": {
+              "const": true
+            },
+            "moscow_visit_rub": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "moscow_region_visit_rub": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "standard_hour_rub": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "source": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://"
+            }
+          },
+          "required": [
+            "service_id",
+            "quote_required",
+            "moscow_visit_rub",
+            "moscow_region_visit_rub",
+            "standard_hour_rub",
+            "source"
+          ],
+          "additionalProperties": false
+        },
+        "elamed": {
+          "type": "object",
+          "properties": {
+            "service_id": {
+              "const": "maker"
+            },
+            "brand": {
+              "const": "ЕЛАМЕД"
+            },
+            "confirmed_warranty_repair_rub": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "fixed_post_warranty_models": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "fixed_post_warranty_repair_rub": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "other_models": {
+              "const": "quote_after_diagnosis"
+            },
+            "repair_requires_consent": {
+              "const": true
+            },
+            "source": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://"
+            }
+          },
+          "required": [
+            "service_id",
+            "brand",
+            "confirmed_warranty_repair_rub",
+            "fixed_post_warranty_models",
+            "fixed_post_warranty_repair_rub",
+            "other_models",
+            "repair_requires_consent",
+            "source"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "currency",
+        "estimate_only",
+        "annual",
+        "scheduled",
+        "elamed"
+      ],
+      "additionalProperties": false
+    },
+    "solutions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z-]+$"
+          },
+          "title": {
+            "type": "object",
+            "properties": {
+              "ru": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              },
+              "zh-CN": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "ru",
+              "en",
+              "zh-CN"
+            ],
+            "additionalProperties": false
+          },
+          "service_ids": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "hospital",
+                "base",
+                "visits",
+                "start",
+                "maker",
+                "report",
+                "repair"
+              ]
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          },
+          "when_ru": {
+            "type": "string",
+            "minLength": 1
+          },
+          "inputs_ru": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "steps_ru": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "result_ru": {
+            "type": "string",
+            "minLength": 1
+          },
+          "limits_ru": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pricing_ru": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "home",
+                "provider",
+                "contact",
+                "maintenance",
+                "agreement",
+                "tariff",
+                "commissioning",
+                "warranty",
+                "delivery",
+                "assessment",
+                "repair",
+                "permits",
+                "xray",
+                "sterilizers",
+                "medteko",
+                "kasimov",
+                "schedule",
+                "acceptance",
+                "defects",
+                "training",
+                "rz",
+                "rp",
+                "device",
+                "licensing",
+                "clinic",
+                "radiation",
+                "p44",
+                "a44",
+                "p223",
+                "assets"
+              ]
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "template": {
+            "enum": [
+              "inventory",
+              "request",
+              "tender",
+              "verification",
+              "calendar",
+              "handover",
+              "supplier",
+              "repair",
+              "report"
+            ]
+          },
+          "guide": {
+            "type": "string",
+            "pattern": "^GUIDES\\.md#[a-z-]+$"
+          },
+          "summary": {
+            "type": "object",
+            "properties": {
+              "en": {
+                "type": "string",
+                "minLength": 1
+              },
+              "zh-CN": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "en",
+              "zh-CN"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "service_ids",
+          "url",
+          "when_ru",
+          "inputs_ru",
+          "steps_ru",
+          "result_ru",
+          "limits_ru",
+          "pricing_ru",
+          "sources",
+          "template",
+          "guide",
+          "summary"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "version",
+    "as_of",
+    "language",
+    "translations",
+    "provider",
+    "source_urls",
+    "services",
+    "regions",
+    "licenses",
+    "rates",
+    "solutions"
+  ],
+  "additionalProperties": false
+}
