@@ -26,7 +26,8 @@
     "streetAddress": "ул. Народного Ополчения, д. 33Б, офис 107",
     "addressLocality": "Москва",
     "postalCode": "123154",
-    "addressCountry": "RU"
+    "addressCountry": "RU",
+    "@id": "https://ksmsk.ru/kontakty#postal-address"
   },
   "areaServed": [
     "Москва",
@@ -44,6 +45,11 @@
       "@type": "WebPage",
       "name": "Реквизиты и контакты",
       "url": "https://ksmsk.ru/o-kompanii/rekvizit"
+    },
+    {
+      "@type": "WebPage",
+      "name": "Контакты и схема проезда в офис и мастерскую",
+      "url": "https://ksmsk.ru/kontakty"
     }
   ],
   "hasOfferCatalog": {
@@ -74,6 +80,20 @@
             "@id": "https://ksmsk.ru/#organization"
           },
           "url": "https://ksmsk.ru/dogovor"
+        },
+        "description": "От 15 000 ₽ в год за один адрес без плановых выездов. Суммируйте технику всех кабинетов по этому адресу. На каждый следующий адрес оформляют отдельный договор. Стоимость выезда согласуют отдельно.",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "minPrice": 15000,
+          "priceCurrency": "RUB",
+          "billingDuration": "P1Y",
+          "referenceQuantity": {
+            "@type": "QuantitativeValue",
+            "value": 1,
+            "unitText": "адрес обслуживания"
+          },
+          "description": "Базовый договор без плановых выездов стоит от 15 000 ₽ в год за один адрес. В базу входят до 15 единиц техники из всех кабинетов по этому адресу. За каждую единицу сверх 15 добавьте 500 ₽. Надбавка за первый рентгеновский аппарат составляет 10 000 ₽, за каждый следующий ещё 500 ₽.",
+          "url": "https://ksmsk.ru/raschet-to"
         }
       },
       {
@@ -140,6 +160,30 @@
           },
           "url": "https://ksmsk.ru/servis/remont"
         }
+      }
+    ]
+  },
+  "location": {
+    "@type": "Place",
+    "@id": "https://ksmsk.ru/kontakty#workshop",
+    "name": "Офис и мастерская ООО «СК Капитал»",
+    "url": "https://ksmsk.ru/kontakty",
+    "address": {
+      "@id": "https://ksmsk.ru/kontakty#postal-address"
+    },
+    "description": "На входе назовите «СК Капитал», кабинет 107. Офис и мастерская находятся на первом этаже в конце коридора.",
+    "additionalProperty": [
+      {
+        "@type": "PropertyValue",
+        "propertyID": "floor",
+        "name": "Этаж",
+        "value": 1
+      },
+      {
+        "@type": "PropertyValue",
+        "propertyID": "room",
+        "name": "Кабинет",
+        "value": "107"
       }
     ]
   }

@@ -93,6 +93,48 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(warranty["fixed_post_warranty_repair_rub"], 3500)
         self.assertTrue(warranty["repair_requires_consent"])
 
+    def test_address_scope(self):
+        self.assertEqual(RATES["unit"], "one_address")
+        self.assertEqual(RATES["period"], "year")
+        self.assertTrue(RATES["xray_in_total"])
+        self.assertTrue(CATALOG["rates"]["estimate_only"])
+        for groups, expected in [([[8, 7]], 15000), ([[8], [7]], 30000)]:
+            actual = sum(estimate(sum(rooms))["annual_rub"] for rooms in groups)
+            self.assertEqual(actual, expected)
+        company = json.loads(read(CATALOG["provider"]))
+        offers = company["hasOfferCatalog"]["itemListElement"]
+        base = next(x for x in offers if x["url"] == CATALOG["source_urls"]["agreement"])
+        price = base["priceSpecification"]
+        self.assertEqual(price["minPrice"], RATES["base_rub"])
+        self.assertEqual(price["priceCurrency"], CATALOG["rates"]["currency"])
+        self.assertEqual(price["billingDuration"], "P1Y")
+        self.assertEqual(price["referenceQuantity"]["value"], 1)
+        self.assertIn("адрес", price["referenceQuantity"]["unitText"])
+        self.assertEqual(price["url"], RATES["source"])
+
+    def test_office_and_agent_reference(self):
+        company = json.loads(read(CATALOG["provider"]))
+        office = company["location"]
+        self.assertEqual(office["url"], CATALOG["source_urls"]["contact"])
+        self.assertEqual(office["address"]["@id"], company["address"]["@id"])
+        self.assertIn("офис 107", company["address"]["streetAddress"])
+        details = {p["propertyID"]: p["value"] for p in office["additionalProperty"]}
+        self.assertEqual(details["floor"], 1)
+        self.assertEqual(details["room"], "107")
+        reference = read("llms.txt")
+        for value in (CATALOG["version"], company["email"], office["url"], RATES["source"],
+                      "кабинет 107", "1 этаж", "15 000 ₽", "30 000 ₽", "3 500 ₽"):
+            self.assertIn(value, reference)
+        for file in ("catalog.json", "catalog.schema.json", CATALOG["provider"]):
+            self.assertIn("/main/" + file + ")", reference)
+        for file in ("README.md", "README.en.md", "README.zh-CN.md", "calculator.html",
+                     "REFERENCES.md", "llms.txt", "catalog.json", "service-provider.json"):
+            self.assertNotRegex(read(file), r"(?i)\b(?:офис|кабинет|оф\.)\s*№?\s*108\b|\bза\s+кабинет\b")
+        for file in ("README.md", "README.en.md", "README.zh-CN.md"):
+            self.assertIn("(llms.txt)", read(file))
+            self.assertIn("107", read(file))
+        self.assertIn(".".join(reversed(CATALOG["as_of"].split("-"))), read("calculator.html"))
+
     def test_local_links(self):
         for doc in ROOT.glob("*.md"):
             for link in re.findall(r"\]\(([^)]+)\)", read(doc.name)):

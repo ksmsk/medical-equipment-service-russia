@@ -374,7 +374,8 @@
               "const": "year"
             },
             "unit": {
-              "const": "one_address"
+              "const": "one_address",
+              "description": "One annual contract per distinct service address. Aggregate all rooms at that address. Count each device once. Compute separate estimates for separate addresses, then sum them."
             },
             "min_devices": {
               "const": 1
@@ -389,7 +390,8 @@
             },
             "included_devices": {
               "type": "integer",
-              "minimum": 0
+              "minimum": 0,
+              "description": "Threshold per address, including X-ray units. The X-ray surcharge applies even when the device count is below the threshold."
             },
             "extra_device_rub": {
               "type": "integer",

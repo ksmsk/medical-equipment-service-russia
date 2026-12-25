@@ -66,7 +66,7 @@ noscript{display:block;background:white;padding:20px}
 </head>
 <body>
 <main>
-<header><div class="brand"><span>СК</span>Капитал</div><div class="date">Тарифы на 21.12.2026 · Расчёт без отправки данных</div></header>
+<header><div class="brand"><span>СК</span>Капитал</div><div class="date">Тарифы на 25.12.2026 · Расчёт без отправки данных</div></header>
 <h1>Сколько стоит договор на ТО медтехники?</h1>
 <p class="intro">Рассчитайте стоимость на год с вызовом инженера по заявке. Если по одному адресу несколько кабинетов, сложите их оборудование в одной строке.</p>
 <noscript>Для расчёта включите JavaScript или перейдите к <a href="https://ksmsk.ru/raschet-to">калькулятору на сайте</a>.</noscript>
@@ -93,14 +93,14 @@ noscript{display:block;background:white;padding:20px}
 <section class="rules">
   <h2>Как складывается цена по каждому адресу</h2>
   <div class="rates">
-    <div><b>15 000 ₽</b><span>от 1 до 15 единиц</span></div>
+    <div><b>15 000 ₽</b><span>за один адрес, до 15 единиц</span></div>
     <div><b>+500 ₽</b><span>за каждую сверх 15</span></div>
     <div><b>+10 000 ₽</b><span>за первый рентгеновский аппарат</span></div>
     <div><b>+500 ₽</b><span>за каждый следующий рентгеновский аппарат</span></div>
   </div>
-  <div class="note">Например, 18 изделий, из них 2 рентгеновских, обойдутся в 27 000 ₽ в год по одному адресу. Точную сумму подтвердим после сверки перечня.</div>
+  <div class="note">Если в двух кабинетах без рентгена 8 и 7 аппаратов по одному адресу, укажите 15 единиц в одной строке. Это 15 000 ₽ в год. Для двух адресов внесите 8 и 7 отдельными строками. Итого 30 000 ₽ в год.</div>
 </section>
-<footer><span>ООО «СК Капитал» · Предварительная оценка, не оферта</span><span><a href="https://ksmsk.ru/raschet-to">ksmsk.ru</a> · <a href="mailto:info@ksmsk.ru">info@ksmsk.ru</a> · <a href="tel:+74997071341">+7 (499) 707-13-41</a></span></footer>
+<footer><span>ООО «СК Капитал» · Предварительная оценка, не оферта</span><span><a href="https://ksmsk.ru/raschet-to">Расчёт на сайте</a> · <a href="https://ksmsk.ru/kontakty">Москва, ул. Народного Ополчения, д. 33Б, кабинет 107, 1 этаж</a> · <a href="mailto:info@ksmsk.ru">info@ksmsk.ru</a> · <a href="tel:+74997071341">+7 (499) 707-13-41</a></span></footer>
 </main>
 <template id="row">
   <div class="row">
@@ -157,7 +157,7 @@ const parseCount = input => /^[0-9]+$/.test(input.value.trim()) ? Number(input.v
 let summary = '';
 function refresh() {
   const sums = {base:0, excess:0, xr:0, annual:0};
-  const lines = ['ООО «СК Капитал» | Договор ТО на год | 21.12.2026', ''];
+  const lines = ['ООО «СК Капитал» | Договор ТО на год | 25.12.2026', ''];
   let valid = true;
   [...rows.children].forEach((row, i) => {
     const get = c => row.querySelector('.' + c);
